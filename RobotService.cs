@@ -1,5 +1,9 @@
 class RobotService
 {
+    private int x_position = 0;
+    private int y_position = 0;
+    private string direction = "NORTH";
+
     public void InstructRobot(Robot robot)
     {
         string MissionFile = "./mission.txt";
@@ -26,31 +30,108 @@ class RobotService
     {
         string[] parts = movement.Split(' ');
 
-        if (parts[0] == $"MOVE")
+        string movementKey = "";
+        int movementValue = 0;
+
+        if (parts[0] == "MOVE")
+        {
+            movementKey = parts[0];
+            movementValue = int.Parse(parts[1]);
+        }
+
+        if (movementKey == "MOVE")
         {
             if (string.IsNullOrWhiteSpace(parts[1]))
             {
                 Console.WriteLine($"Error: MOVE has invalid value");
                 return;
             }
+            
+            switch (direction)
+            {
+                case "NORTH":
+                {
+                    y_position += movementValue;
+                    break;
+                }
+                case "EAST":
+                {
+                    x_position += movementValue;
+                    break;
+                }
+                case "SOUTH":
+                {
+                    y_position -= movementValue;
+                    break;
+                }
+                case "WEST":
+                {
+                    y_position -= movementValue;
+                    break;
+                }
+            }
 
             Console.WriteLine($"{robot.Name} has moved {parts[1]} units");
+            Console.WriteLine($"{robot.Name} is at map coordinates - X: {x_position}, Y: {y_position}");
         }
-        else if (movement == "TURN LEFT")
+
+        if (movement == "TURN LEFT")
         {
             Console.WriteLine("Moved left");
+            
+            switch (direction)
+            {
+                case "NORTH":
+                {
+                    direction = "EAST";
+                    break;
+                }
+                case "EAST":
+                {
+                    direction = "SOUTH";
+                    break;
+                }
+                case "SOUTH":
+                {
+                    direction = "WEST";
+                    break;
+                }
+                case "WEST":
+                {
+                    direction = "NORTH";
+                    break;
+                }
+            }
         }
         else if (movement == "TURN RIGHT")
         {
-            Console.WriteLine("Moved right");
+            switch (direction)
+            {
+                case "NORTH":
+                {
+                    direction = "WEST";
+                    break;
+                }
+                case "WEST":
+                {
+                    direction = "SOUTH";
+                    break;
+                }
+                case "SOUTH":
+                {
+                    direction = "EAST";
+                    break;
+                }
+                case "EAST":
+                {
+                    direction = "NORTH";
+                    break;
+                }
+            }
         }
         else if (movement == "REPORT")
         {
             Console.WriteLine($"Report");
-        }
-        else
-        {
-            Console.WriteLine($"Error: No such move as {movement}");
         }
     }
 
