@@ -10,12 +10,13 @@ class Program
 
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
-        Console.WriteLine($"{MissionFile}");
-    }
-}
+        Robot robot = new Robot() ;
+        robot.Name = "UNIT-01";
+        robot.Model = "Atlas";
+        robot.Color = "Black";
 
-class Robot
-{
-    
+        Console.WriteLine($"File: {MissionFile}");
+        Console.WriteLine($"Robot | Name: {robot.Name}, Model: {robot.Model}, Color: {robot.Color}");
+        Console.WriteLine($"Robot | X: {x_position}, Y: {y_position}, Dir: {direction}");
+    }
 }
