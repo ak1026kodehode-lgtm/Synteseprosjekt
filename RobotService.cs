@@ -2,16 +2,18 @@ class RobotService
 {
     public void InstructRobot(Robot robot)
     {
-        string MissionFile = "mission.txt";
+        string MissionFile = "./mission.txt";
 
         if (File.Exists(MissionFile))
         {
             Console.WriteLine();
 
-            /*foreach (string line in actions)
+            string[] lines = File.ReadAllLines(MissionFile);
+
+            foreach (string line in lines)
             {
-                
-            }*/
+                Console.WriteLine(line);
+            }
         }
         else
         {
@@ -25,8 +27,8 @@ class RobotService
         
     }
 
-    public string InfoRobot(Robot robot)
+    public void InfoRobot(Robot robot)
     {
-        return "";
+        Console.WriteLine($"Robot | Name: {robot.Name}, Model: {robot.Model}, Color: {robot.Color}");
     }
 }
