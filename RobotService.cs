@@ -77,7 +77,7 @@ class RobotService
 
         if (movement == "TURN LEFT")
         {
-            Console.WriteLine("Moved left");
+            Console.WriteLine("Moved Left");
             
             switch (direction)
             {
@@ -102,9 +102,13 @@ class RobotService
                     break;
                 }
             }
+
+            Console.WriteLine($"Robot is facing {direction}");
         }
         else if (movement == "TURN RIGHT")
         {
+            Console.WriteLine("Moved Right");
+
             switch (direction)
             {
                 case "NORTH":
@@ -128,6 +132,8 @@ class RobotService
                     break;
                 }
             }
+
+            Console.WriteLine($"Robot is facing {direction}");
         }
         else if (movement == "REPORT")
         {
