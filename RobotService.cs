@@ -70,15 +70,10 @@ class RobotService
                     break;
                 }
             }
-
-            Console.WriteLine($"{robot.Name} has moved {parts[1]} units");
-            Console.WriteLine($"{robot.Name} is at map coordinates - X: {x_position}, Y: {y_position}");
         }
 
         if (movement == "TURN LEFT")
         {
-            Console.WriteLine("Moved Left");
-            
             switch (direction)
             {
                 case "NORTH":
@@ -102,13 +97,9 @@ class RobotService
                     break;
                 }
             }
-
-            Console.WriteLine($"Robot is facing {direction}");
         }
         else if (movement == "TURN RIGHT")
         {
-            Console.WriteLine("Moved Right");
-
             switch (direction)
             {
                 case "NORTH":
@@ -132,12 +123,18 @@ class RobotService
                     break;
                 }
             }
-
-            Console.WriteLine($"Robot is facing {direction}");
         }
         else if (movement == "REPORT")
         {
-            Console.WriteLine($"Report");
+            Console.WriteLine($"{robot.Name} is at map coordinates - X: {x_position}, Y: {y_position} ");
+            Console.WriteLine($"Robot is facing {direction}");
+        }
+        else
+        {
+            if (movement != "MOVE 1" && movement != "MOVE 2" && movement != "MOVE 3")   // TODO: should be done in cleaner way
+            {
+                Console.WriteLine($"Unknown command: {movement}");
+            }
         }
     }
 
