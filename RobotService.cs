@@ -3,6 +3,9 @@ class RobotService
     private int x_position = 0;
     private int y_position = 0;
     private string direction = "NORTH";
+    private int commandCount = 0;
+    private int validCommands = 0;
+    private int invalidCommands = 0;
 
     public void InstructRobot(Robot robot)
     {
@@ -14,9 +17,16 @@ class RobotService
 
             string[] lines = File.ReadAllLines(MissionFile);
 
+            var commands = new List<string>();
+
             foreach (string line in lines)
             {
-                MoveRobot(robot, line);
+                commands.Add(line);
+            }
+
+            foreach (string command in commands)
+            {
+                MoveRobot(robot, command);
             }
         }
         else
@@ -149,5 +159,10 @@ class RobotService
     public void InfoRobot(Robot robot)
     {
         Console.WriteLine($"Robot | Name: {robot.Name}, Model: {robot.Model}, Color: {robot.Color}");
+    }
+
+    public void EndReport(Robot robot)
+    {
+        Console.WriteLine($"Commands used: 0, Valid Commands: 0, Invalid Commands: 9000");
     }
 }
