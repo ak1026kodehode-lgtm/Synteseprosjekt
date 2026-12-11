@@ -36,7 +36,15 @@ class RobotService
         if (parts[0] == "MOVE")
         {
             movementKey = parts[0];
-            movementValue = int.Parse(parts[1]);
+
+            if (int.TryParse(parts[1], out int number))
+            {
+                movementValue = number;
+            }
+            else
+            {
+                Console.WriteLine("Error: MOVE require an INT value");
+            }
         }
 
         if (movementKey == "MOVE")
