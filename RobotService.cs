@@ -8,8 +8,13 @@ class RobotService
     {
         string missionFile = "./mission.txt";
 
-        if (File.Exists(missionFile))
+        try
         {
+            if (!File.Exists(missionFile))
+            {
+                File.WriteAllText(missionFile, string.Empty);
+                Console.WriteLine($"Created missing {missionFile}.");
+            }
             string[] lines = File.ReadAllLines(missionFile);
             var commands = new List<RobotCommand>();
 
@@ -39,10 +44,9 @@ class RobotService
 
             EndReport(robot, totalCommands, validCommands, invalidCommandCount, moveCommands, hasInvalidCommands, invalidCommandLines);
         }
-        else
+        catch (Exception ex) 
         {
-            // TODO: create new file if not exist
-            Console.WriteLine($"Error: {missionFile} don't exist. Abort!");
+            Console.WriteLine($"Error handling mission: {ex.Message}");
         }
     }
 
