@@ -3,19 +3,20 @@ class RobotService
     private int x_position = 0;
     private int y_position = 0;
     private string direction = "NORTH";
+
     private int commandCount = 0;
-    private int validCommands = 0;
-    private int invalidCommands = 0;
+    private int validCount = 0;
+    private int invalidCount = 0;
+    private int moveCount = 0;
+    private bool invalidCommands;
 
-    public void InstructRobot(Robot robot)
+    public void InstructRobot(Robot robot)  // TODO: error control should happen here
     {
-        string MissionFile = "./mission.txt";
+        string missionFile = "./mission.txt";
 
-        if (File.Exists(MissionFile))
+        if (File.Exists(missionFile))
         {
-            Console.WriteLine();
-
-            string[] lines = File.ReadAllLines(MissionFile);
+            string[] lines = File.ReadAllLines(missionFile);
 
             var commands = new List<string>();
 
@@ -27,12 +28,15 @@ class RobotService
             foreach (string command in commands)
             {
                 MoveRobot(robot, command);
+                commandCount++;
             }
+
+            EndReport(robot);
         }
         else
         {
             // TODO: create new file if not exist
-            Console.WriteLine($"Error: {MissionFile} don't exist. Abort!");
+            Console.WriteLine($"Error: {missionFile} don't exist. Abort!");
         }
     }
 
@@ -50,10 +54,13 @@ class RobotService
             if (int.TryParse(parts[1], out int number))
             {
                 movementValue = number;
+                validCount++;
             }
             else
             {
                 Console.WriteLine("Error: MOVE require an INT value");
+                invalidCount++;
+                invalidCommands = true;
             }
         }
 
@@ -62,7 +69,8 @@ class RobotService
             if (string.IsNullOrWhiteSpace(parts[1]))
             {
                 Console.WriteLine($"Error: MOVE has invalid value");
-                return;
+                invalidCount++;
+                invalidCommands = true;
             }
             
             switch (direction)
@@ -88,6 +96,9 @@ class RobotService
                     break;
                 }
             }
+
+            validCount++;
+            moveCount++;
         }
 
         if (movement == "TURN LEFT")
@@ -115,6 +126,8 @@ class RobotService
                     break;
                 }
             }
+            
+            validCount++;
         }
         else if (movement == "TURN RIGHT")
         {
@@ -141,17 +154,21 @@ class RobotService
                     break;
                 }
             }
+
+            validCount++;
         }
         else if (movement == "REPORT")
         {
             Console.WriteLine($"{robot.Name} is at map coordinates - X: {x_position}, Y: {y_position} ");
             Console.WriteLine($"Robot is facing {direction}");
+            validCount++;
         }
         else
         {
             if (movement != "MOVE 1" && movement != "MOVE 2" && movement != "MOVE 3")   // TODO: should be done in cleaner way
             {
                 Console.WriteLine($"Unknown command: {movement}");
+                invalidCount++;
             }
         }
     }
@@ -163,6 +180,15 @@ class RobotService
 
     public void EndReport(Robot robot)
     {
-        Console.WriteLine($"Commands used: 0, Valid Commands: 0, Invalid Commands: 9000");
+        Console.WriteLine($"Report:\nCommands used: {commandCount}\nValid Commands: {validCount}\nInvalid Commands: {invalidCount}\nMove Commands: {moveCount}\nHas Invalid Commands: {(invalidCommands ? "Yes" : "No")}");
+
+        string reportFile = "./mission-report.txt";
+
+        if (File.Exists(reportFile))
+        {
+            string[] lines = File.ReadAllLines(reportFile);
+
+            File.WriteAllText(reportFile, $"Robot:\n \nLast Position:\nX: {x_position}\nY: {y_position}\n \nCommands Stastics:\nCommands used: {commandCount}\nValid Commands: {validCount}\nInvalid Commands: {invalidCount}\nMove Commands: {moveCount}\nHas Invalid Commands: {(invalidCommands ? "Yes" : "No")}\n");
+        }
     }
 }
