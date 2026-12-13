@@ -1,0 +1,12 @@
+Robot:
+ 
+Last Position:
+X: 0
+Y: 2
+ 
+Commands Stastics:
+Commands used: 9
+Valid Commands: 11
+Invalid Commands: 3
+Move Commands: 4
+Has Invalid Commands: Yes
