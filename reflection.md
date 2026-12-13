@@ -14,7 +14,7 @@ Jeg endret tilstanden fra å ligge som felt i `RobotService` til å ligge på `R
 
 ## Videre arbeid
 
-Med mer tid ville jeg prøvd å gjøre mitt siste innsant mer uavhengig av KI. Hadde prøvd å lage bedre versjon av kommandoer, og kontrollert at kodene ligger i riktig sted (fordi de var mer)
+Med mer tid ville jeg prøvd å gjøre mitt siste innsant mer uavhengig av KI. Hadde prøvd å lage bedre versjon av kommandoer, og kontrollert at kodene ligger i riktig sted (fordi de var mer). Jeg ville også prøvd å jobbe mer med å kunne få flere roboter samtidig
 
 ## Bruk av KI
 
