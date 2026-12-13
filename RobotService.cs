@@ -1,10 +1,6 @@
 class RobotService
 {
-    private int x_position = 0;
-    private int y_position = 0;
-    private string direction = "NORTH";
-
-    public void InstructRobot(Robot robot)  // TODO: error control should happen here
+    public void InstructRobot(Robot robot)
     {
         string missionFile = "./mission.txt";
 
@@ -57,54 +53,54 @@ class RobotService
     switch (command.Type)
     {
         case "MOVE":
-            switch (direction)
+            switch (robot.Direction)
             {
                 case "NORTH":
-                    y_position += steps;
+                    robot.Y += steps;
                     break;
                 case "EAST":
-                    x_position += steps;
+                    robot.X += steps;
                     break;
                 case "SOUTH":
-                    y_position -= steps;
+                    robot.Y -= steps;
                     break;
                 case "WEST":
-                    x_position -= steps;
+                    robot.X -= steps;
                     break;
             }
             break;
 
         case "TURN LEFT":
-            direction = direction switch
+            robot.Direction = robot.Direction switch
             {
                 "NORTH" => "WEST",
                 "WEST" => "SOUTH",
                 "SOUTH" => "EAST",
                 "EAST" => "NORTH",
-                _ => direction
+                _ => robot.Direction
             };
             break;
 
         case "TURN RIGHT":
-            direction = direction switch
+            robot.Direction = robot.Direction switch
             {
                 "NORTH" => "EAST",
                 "EAST" => "SOUTH",
                 "SOUTH" => "WEST",
                 "WEST" => "NORTH",
-                _ => direction
+                _ => robot.Direction
             };
             break;
 
         case "REPORT":
-            Console.WriteLine($"{robot.Name} is at map coordinates - X: {x_position}, Y: {y_position}");
-            Console.WriteLine($"Robot is facing {direction}");
+            Console.WriteLine($"{robot.Name} is at map coordinates - X: {robot.X}, Y: {robot.Y}");
+            Console.WriteLine($"Robot is facing {robot.Direction}");
             break;
 
         case "RESET":
-            x_position = 0;
-            y_position = 0;
-            direction = "NORTH";
+            robot.X = 0;
+            robot.Y = 0;
+            robot.Direction = "NORTH";
             break;
         }
     }
@@ -150,7 +146,7 @@ class RobotService
 
         string reportText =
             $"Robot: {robot.Name}\n\n" +
-            $"Last Position:\nX: {x_position}\nY: {y_position}\nDirection: {direction}\n\n" +
+            $"Last Position:\nX: {robot.X}\nY: {robot.Y}\nDirection: {robot.Direction}\n\n" +
             $"Commands Statistics:\nCommands used: {totalCommands}\nValid Commands: {validCommands}\nInvalid Commands: {invalidCommandCount}\nMove Commands: {moveCommands}\nHas Invalid Commands: {(hasInvalidCommands ? "Yes" : "No")}\n\n" +
             $"Invalid Commands:\n{invalidListText}\n";
 
