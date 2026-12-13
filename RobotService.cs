@@ -4,12 +4,6 @@ class RobotService
     private int y_position = 0;
     private string direction = "NORTH";
 
-    private int commandCount = 0;
-    private int validCount = 0;
-    private int invalidCount = 0;
-    private int moveCount = 0;
-    private bool invalidCommands;
-
     public void InstructRobot(Robot robot)  // TODO: error control should happen here
     {
         string missionFile = "./mission.txt";
@@ -17,21 +11,33 @@ class RobotService
         if (File.Exists(missionFile))
         {
             string[] lines = File.ReadAllLines(missionFile);
-
-            var commands = new List<string>();
+            var commands = new List<RobotCommand>();
 
             foreach (string line in lines)
             {
-                commands.Add(line);
+                commands.Add(ParseCommand(line));
             }
 
-            foreach (string command in commands)
+            foreach (RobotCommand command in commands)
             {
-                MoveRobot(robot, command);
-                commandCount++;
+                if (command.IsValid)
+                {
+                    MoveRobot(robot, command);
+                }
             }
 
-            EndReport(robot);
+            var invalidCommandLines = commands
+                .Where(c => !c.IsValid)
+                .Select(c => c.RawLine)
+                .ToList();
+
+            int totalCommands = commands.Count;
+            int validCommands = commands.Count(c => c.IsValid);
+            int invalidCommandCount = invalidCommandLines.Count;
+            int moveCommands = commands.Count(c => c.IsValid && c.Type == "MOVE");
+            bool hasInvalidCommands = invalidCommandLines.Any();
+
+            EndReport(robot, totalCommands, validCommands, invalidCommandCount, moveCommands, hasInvalidCommands, invalidCommandLines);
         }
         else
         {
@@ -40,137 +46,91 @@ class RobotService
         }
     }
 
-    public void MoveRobot(Robot robot, string movement)
+    public void MoveRobot(Robot robot, RobotCommand command)
     {
-        string[] parts = movement.Split(' ');
+        int steps = command.Steps ?? 0;
 
-        string movementKey = "";
-        int movementValue = 0;
+    switch (command.Type)
+    {
+        case "MOVE":
+            switch (direction)
+            {
+                case "NORTH":
+                    y_position += steps;
+                    break;
+                case "EAST":
+                    x_position += steps;
+                    break;
+                case "SOUTH":
+                    y_position -= steps;
+                    break;
+                case "WEST":
+                    x_position -= steps;
+                    break;
+            }
+            break;
+
+        case "TURN LEFT":
+            direction = direction switch
+            {
+                "NORTH" => "WEST",
+                "WEST" => "SOUTH",
+                "SOUTH" => "EAST",
+                "EAST" => "NORTH",
+                _ => direction
+            };
+            break;
+
+        case "TURN RIGHT":
+            direction = direction switch
+            {
+                "NORTH" => "EAST",
+                "EAST" => "SOUTH",
+                "SOUTH" => "WEST",
+                "WEST" => "NORTH",
+                _ => direction
+            };
+            break;
+
+        case "REPORT":
+            Console.WriteLine($"{robot.Name} is at map coordinates - X: {x_position}, Y: {y_position}");
+            Console.WriteLine($"Robot is facing {direction}");
+            break;
+
+        case "RESET":
+            x_position = 0;
+            y_position = 0;
+            direction = "NORTH";
+            break;
+        }
+    }
+
+    private RobotCommand ParseCommand(string line)
+    {
+        string trimmed = line.Trim();
+        if (string.IsNullOrWhiteSpace(trimmed))
+        {
+            return new RobotCommand { IsValid = false, RawLine = line };
+        }
+
+        string[] parts = trimmed.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
         if (parts[0] == "MOVE")
         {
-            movementKey = parts[0];
-
-            if (int.TryParse(parts[1], out int number))
+            if (parts.Length == 2 && int.TryParse(parts[1], out int steps))
             {
-                movementValue = number;
-                validCount++;
-            }
-            else
-            {
-                Console.WriteLine("Error: MOVE require an INT value");
-                invalidCount++;
-                invalidCommands = true;
-            }
-        }
-
-        if (movementKey == "MOVE")
-        {
-            if (string.IsNullOrWhiteSpace(parts[1]))
-            {
-                Console.WriteLine($"Error: MOVE has invalid value");
-                invalidCount++;
-                invalidCommands = true;
-            }
-            
-            switch (direction)
-            {
-                case "NORTH":
-                {
-                    y_position += movementValue;
-                    break;
-                }
-                case "EAST":
-                {
-                    x_position += movementValue;
-                    break;
-                }
-                case "SOUTH":
-                {
-                    y_position -= movementValue;
-                    break;
-                }
-                case "WEST":
-                {
-                    y_position -= movementValue;
-                    break;
-                }
+                return new RobotCommand { Type = "MOVE", Steps = steps, IsValid = true, RawLine = line };
             }
 
-            validCount++;
-            moveCount++;
+            return new RobotCommand { Type = "MOVE", IsValid = false, RawLine = line };
         }
 
-        if (movement == "TURN LEFT")
+        if (trimmed == "TURN LEFT" || trimmed == "TURN RIGHT" || trimmed == "REPORT" || trimmed == "RESET")
         {
-            switch (direction)
-            {
-                case "NORTH":
-                {
-                    direction = "EAST";
-                    break;
-                }
-                case "EAST":
-                {
-                    direction = "SOUTH";
-                    break;
-                }
-                case "SOUTH":
-                {
-                    direction = "WEST";
-                    break;
-                }
-                case "WEST":
-                {
-                    direction = "NORTH";
-                    break;
-                }
-            }
-            
-            validCount++;
+            return new RobotCommand { Type = trimmed, IsValid = true, RawLine = line };
         }
-        else if (movement == "TURN RIGHT")
-        {
-            switch (direction)
-            {
-                case "NORTH":
-                {
-                    direction = "WEST";
-                    break;
-                }
-                case "WEST":
-                {
-                    direction = "SOUTH";
-                    break;
-                }
-                case "SOUTH":
-                {
-                    direction = "EAST";
-                    break;
-                }
-                case "EAST":
-                {
-                    direction = "NORTH";
-                    break;
-                }
-            }
 
-            validCount++;
-        }
-        else if (movement == "REPORT")
-        {
-            Console.WriteLine($"{robot.Name} is at map coordinates - X: {x_position}, Y: {y_position} ");
-            Console.WriteLine($"Robot is facing {direction}");
-            validCount++;
-        }
-        else
-        {
-            if (movement != "MOVE 1" && movement != "MOVE 2" && movement != "MOVE 3")   // TODO: should be done in cleaner way
-            {
-                Console.WriteLine($"Unknown command: {movement}");
-                invalidCount++;
-            }
-        }
+        return new RobotCommand { Type = parts[0], IsValid = false, RawLine = line };
     }
 
     public void InfoRobot(Robot robot)
@@ -178,17 +138,19 @@ class RobotService
         Console.WriteLine($"Robot | Name: {robot.Name}, Model: {robot.Model}, Color: {robot.Color}");
     }
 
-    public void EndReport(Robot robot)
+    public void EndReport(Robot robot, int totalCommands, int validCommands, int invalidCommandCount, int moveCommands, bool hasInvalidCommands, List<string> invalidCommandLines)
     {
-        Console.WriteLine($"Report:\nCommands used: {commandCount}\nValid Commands: {validCount}\nInvalid Commands: {invalidCount}\nMove Commands: {moveCount}\nHas Invalid Commands: {(invalidCommands ? "Yes" : "No")}");
+        string invalidListText = invalidCommandLines.Count > 0
+            ? string.Join(Environment.NewLine, invalidCommandLines)
+            : "None";
 
-        string reportFile = "./mission-report.txt";
+        string reportText =
+            $"Robot: {robot.Name}\n\n" +
+            $"Last Position:\nX: {x_position}\nY: {y_position}\nDirection: {direction}\n\n" +
+            $"Commands Statistics:\nCommands used: {totalCommands}\nValid Commands: {validCommands}\nInvalid Commands: {invalidCommandCount}\nMove Commands: {moveCommands}\nHas Invalid Commands: {(hasInvalidCommands ? "Yes" : "No")}\n\n" +
+            $"Invalid Commands:\n{invalidListText}\n";
 
-        if (File.Exists(reportFile))
-        {
-            string[] lines = File.ReadAllLines(reportFile);
-
-            File.WriteAllText(reportFile, $"Robot:\n \nLast Position:\nX: {x_position}\nY: {y_position}\n \nCommands Stastics:\nCommands used: {commandCount}\nValid Commands: {validCount}\nInvalid Commands: {invalidCount}\nMove Commands: {moveCount}\nHas Invalid Commands: {(invalidCommands ? "Yes" : "No")}\n");
-        }
+        Console.WriteLine(reportText);
+        File.WriteAllText("./mission-report.txt", reportText);
     }
 }
