@@ -4,15 +4,26 @@ class Program
 {
     static void Main(string[] args)
     {
-        Robot robot = new Robot();
-        robot.Name = "UNIT-01";
-        robot.Model = "Atlas";
-        robot.Color = "Black";
+        Robot robot1 = new Robot
+        {
+            Name = "UNIT-01",
+            Model = "Atlas",
+            Color = "Black"
+        };
+
+        Robot robot2 = new Robot
+        {
+            Name = "UNIT-02",
+            Model = "Scout",
+            Color = "White"
+        };
 
         RobotService robotService = new RobotService();
 
-        robotService.InstructRobot(robot);
+        robotService.InfoRobot(robot1);
+        robotService.InstructRobot(robot1, "./unit01-mission.txt");
 
-        robotService.InfoRobot(robot);
+        robotService.InfoRobot(robot2);
+        robotService.InstructRobot(robot1, "./unit02-mission.txt");
     }
 }
