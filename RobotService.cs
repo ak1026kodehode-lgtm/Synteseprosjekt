@@ -1,6 +1,6 @@
 class RobotService
 {
-    public void InstructRobot(Robot robot, string missionFile = "./mission.txt", string? reportFile = null)
+    public void InstructRobot(Robot robot, string missionFile = "missions/mission.txt", string? reportFile = null)
     {
         reportFile ??= Path.ChangeExtension(missionFile, null) + "-report.txt";
 
