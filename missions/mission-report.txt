@@ -1,0 +1,20 @@
+Robot: UNIT-02
+
+Last Position:
+X: 2
+Y: 4
+Direction: NORTH
+
+Commands Statistics:
+Commands used: 12
+Valid Commands: 7
+Invalid Commands: 5
+Move Commands: 3
+Has Invalid Commands: Yes
+
+Invalid Commands:
+FLY
+MOVE BANANA
+MOVE
+1
+GG3G3

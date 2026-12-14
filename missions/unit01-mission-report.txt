@@ -1,0 +1,16 @@
+Robot: UNIT-01
+
+Last Position:
+X: 0
+Y: 0
+Direction: NORTH
+
+Commands Statistics:
+Commands used: 8
+Valid Commands: 8
+Invalid Commands: 0
+Move Commands: 3
+Has Invalid Commands: No
+
+Invalid Commands:
+None
