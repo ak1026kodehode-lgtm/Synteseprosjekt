@@ -21,9 +21,9 @@ class Program
         RobotService robotService = new RobotService();
 
         robotService.InfoRobot(robot1);
-        robotService.InstructRobot(robot1, "./unit01-mission.txt");
+        robotService.InstructRobot(robot1, "missions/unit01-mission.txt");
 
         robotService.InfoRobot(robot2);
-        robotService.InstructRobot(robot1, "./unit02-mission.txt");
+        robotService.InstructRobot(robot1, "missions/unit02-mission.txt");
     }
 }
