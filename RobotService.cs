@@ -1,8 +1,8 @@
 class RobotService
 {
-    public void InstructRobot(Robot robot)
+    public void InstructRobot(Robot robot, string missionFile = "./mission.txt", string? reportFile = null)
     {
-        string missionFile = "./mission.txt";
+        reportFile ??= Path.ChangeExtension(missionFile, null) + "-report.txt";
 
         try
         {
@@ -38,7 +38,7 @@ class RobotService
             int moveCommands = commands.Count(c => c.IsValid && c.Type == "MOVE");
             bool hasInvalidCommands = invalidCommandLines.Any();
 
-            EndReport(robot, totalCommands, validCommands, invalidCommandCount, moveCommands, hasInvalidCommands, invalidCommandLines);
+            EndReport(robot, reportFile, totalCommands, validCommands, invalidCommandCount, moveCommands, hasInvalidCommands, invalidCommandLines);
         }
         catch (Exception ex) 
         {
@@ -138,7 +138,7 @@ class RobotService
         Console.WriteLine($"Robot | Name: {robot.Name}, Model: {robot.Model}, Color: {robot.Color}");
     }
 
-    public void EndReport(Robot robot, int totalCommands, int validCommands, int invalidCommandCount, int moveCommands, bool hasInvalidCommands, List<string> invalidCommandLines)
+    public void EndReport(Robot robot, string reportFile, int totalCommands, int validCommands, int invalidCommandCount, int moveCommands, bool hasInvalidCommands, List<string> invalidCommandLines)
     {
         string invalidListText = invalidCommandLines.Count > 0
             ? string.Join(Environment.NewLine, invalidCommandLines)
@@ -151,6 +151,6 @@ class RobotService
             $"Invalid Commands:\n{invalidListText}\n";
 
         Console.WriteLine(reportText);
-        File.WriteAllText("./mission-report.txt", reportText);
+        File.WriteAllText(reportFile, reportText);
     }
 }
