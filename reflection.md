@@ -10,12 +10,12 @@ Det var litt knot med å holde styr på tilstand og ugyldige kommandoer uten at 
 
 ## Endringer underveis
 
-Jeg endret tilstanden fra å ligge som felt i `RobotService` til å ligge på `Robot`. Hadde endret måten kommandoene kjørte til å være enn mer ryddig måte.
+Jeg endret tilstanden fra å ligge som felt i `RobotService` til å ligge på `Robot`. Hadde endret måten kommandoene kjørte til å være en mer ryddig måte.
 
 ## Videre arbeid
 
-Med mer tid ville jeg prøvd å gjøre mitt siste innsant mer uavhengig av KI. Hadde prøvd å lage bedre versjon av kommandoer, og kontrollert at kodene ligger i riktig sted (fordi de var mer).
+Med mer tid ville jeg prøvd å gjøre mitt siste innsats mer uavhengig av KI. Hadde prøvd å lage bedre versjon av kommandoer, og kontrollert at kodene ligger i riktig sted (fordi de var mer).
 
 ## Bruk av KI
 
-Brukte KI underveis når jeg satt fast til med deler underveis, til i råde meg hva jeg kan gjøre og til å få kode jeg har glemt hvordan skrives. Brukte mer AI på slutten men leste og prøvde å forstå hva jeg drev med, for å gjøre bedre måte å håndtere kommandoene på. Samtidig brukte på grunn av hvor mye tid jeg hadde på meg igjen.
+Brukte KI underveis når jeg satt fast til med deler underveis, til å råde meg hva jeg kan gjøre og til å få kode jeg har glemt hvordan skrives. Brukte mer AI på slutten men leste og prøvde å forstå hva jeg drev med, for å gjøre bedre måte å håndtere kommandoene på. Samtidig brukte på grunn av hvor mye tid jeg hadde på meg igjen.
