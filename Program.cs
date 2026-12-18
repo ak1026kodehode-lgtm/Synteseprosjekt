@@ -24,6 +24,6 @@ class Program
         robotService.InstructRobot(robot1, "missions/unit01-mission.txt");
 
         robotService.InfoRobot(robot2);
-        robotService.InstructRobot(robot1, "missions/unit02-mission.txt");
+        robotService.InstructRobot(robot2, "missions/unit02-mission.txt");
     }
 }
