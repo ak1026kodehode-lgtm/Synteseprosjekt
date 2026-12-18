@@ -10,11 +10,11 @@ Det var litt knot med å holde styr på tilstand og ugyldige kommandoer uten at 
 
 ## Endringer underveis
 
-Jeg endret tilstanden fra å ligge som felt i `RobotService` til å ligge på `Robot`. Hadde endret måten kommandoene kjørte til å være en mer ryddig måte.
+Jeg endret tilstanden fra å ligge som felt i `RobotService` til å ligge på `Robot`. Hadde endret måten kommandoene kjørte til å være en mer ryddig måte. Jeg fikk også mer tid enn jeg trodde, så jeg utvidet løsningen til å støtte flere roboter med egne oppdragsfiler.
 
 ## Videre arbeid
 
-Med mer tid ville jeg prøvd å gjøre mitt siste innsats mer uavhengig av KI. Hadde prøvd å lage bedre versjon av kommandoer, og kontrollert at kodene ligger i riktig sted (fordi de var mer).
+Med enda mer tid ville jeg prøvd å gjøre den siste oppryddingen selv, og gjort resten av koden som ble laget med AI mer til min egen stil, slik som `ParseCommand`.
 
 ## Bruk av KI
 
